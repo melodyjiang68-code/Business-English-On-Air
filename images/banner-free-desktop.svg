@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf8f4"/>
+      <stop offset="1" stop-color="#f3efe7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="18%" r="80%">
+      <stop offset="0" stop-color="#cdbb8a" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#cdbb8a" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#cdbb8a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="700" fill="url(#bg)"/>
+  <rect width="1600" height="700" fill="url(#glow)"/>
+  <g font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" fill="#141414">
+    <text x="80" y="170" font-size="18" letter-spacing="0.18em" fill-opacity="0.45">FREE</text>
+    <text x="80" y="260" font-size="54" font-weight="600" letter-spacing="-1.2" fill-opacity="0.86">MªÙ≠ / Mª«ê</text>
+    <text x="80" y="320" font-size="22" fill-opacity="0.58">Placeholder Banner (Desktop 16:7)</text>
+  </g>
+  <g>
+    <rect x="80" y="380" width="1440" height="240" rx="28" fill="#ffffff" fill-opacity="0.70" stroke="#141414" stroke-opacity="0.07"/>
+    <rect x="130" y="430" width="260" height="12" rx="6" fill="#141414" fill-opacity="0.08"/>
+    <rect x="130" y="460" width="460" height="12" rx="6" fill="#141414" fill-opacity="0.08"/>
+    <rect x="130" y="490" width="420" height="12" rx="6" fill="#141414" fill-opacity="0.08"/>
+    <rect x="130" y="540" width="170" height="40" rx="16" fill="#cdbb8a" fill-opacity="0.16"/>
+  </g>
+</svg>

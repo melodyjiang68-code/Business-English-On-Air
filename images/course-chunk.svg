@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#faf7f2"/>
+      <stop offset="1" stop-color="#f2eee6"/>
+    </linearGradient>
+    <radialGradient id="a" cx="64%" cy="22%" r="78%">
+      <stop offset="0" stop-color="#cdbb8a" stop-opacity="0.18"/>
+      <stop offset="0.6" stop-color="#cdbb8a" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#cdbb8a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#a)"/>
+  <g fill="#141414" fill-opacity="0.05">
+    <rect x="860" y="210" width="90" height="90" rx="22"/>
+    <rect x="970" y="210" width="180" height="90" rx="22" fill-opacity="0.04"/>
+    <rect x="860" y="320" width="290" height="90" rx="22" fill-opacity="0.03"/>
+  </g>
+  <g font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" fill="#141414">
+    <text x="110" y="360" font-size="18" letter-spacing="0.16em" fill-opacity="0.45">NATURAL</text>
+    <text x="110" y="420" font-size="44" font-weight="600" letter-spacing="-1.1" fill-opacity="0.86">Chunk Me Up</text>
+    <text x="110" y="470" font-size="22" fill-opacity="0.56">Speak in chunks</text>
+  </g>
+</svg>

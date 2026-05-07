@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#faf7f3"/>
+      <stop offset="1" stop-color="#f0ece5"/>
+    </linearGradient>
+    <radialGradient id="a" cx="64%" cy="26%" r="76%">
+      <stop offset="0" stop-color="#cdbb8a" stop-opacity="0.17"/>
+      <stop offset="0.6" stop-color="#cdbb8a" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#cdbb8a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#a)"/>
+  <g fill="#141414" fill-opacity="0.05">
+    <path d="M860 470c60-28 90-72 130-150 38-74 70-110 140-120v38c-54 10-80 38-110 92-44 82-78 134-160 170Z"/>
+    <path d="M860 470c60-28 90-72 130-150 38-74 70-110 140-120" fill="none" stroke="#141414" stroke-opacity="0.08" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" fill="#141414">
+    <text x="110" y="360" font-size="18" letter-spacing="0.16em" fill-opacity="0.45">CLASSIC</text>
+    <text x="110" y="420" font-size="44" font-weight="600" letter-spacing="-1.1" fill-opacity="0.86">Think about Market</text>
+    <text x="110" y="470" font-size="22" fill-opacity="0.56">in English</text>
+  </g>
+</svg>

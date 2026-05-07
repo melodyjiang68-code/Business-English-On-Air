@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>????? English Business On Air</title>
+  <style>
+    :root{--bg:#faf8f4;--text:#171717;--muted:#666;--line:#00000014;--gold:#cdbb8a}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,"Noto Sans TC",system-ui;background:var(--bg);color:var(--text)}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    .nav{position:sticky;top:0;z-index:20;background:#faf8f4cc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .nav .container{display:flex;align-items:center;justify-content:space-between;height:68px}
+    .logo{height:34px}
+    .menu{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;column-gap:24px;align-items:center}
+    .menu a,.drop-btn{font-size:15px;color:#222;text-decoration:none;border:0;background:none;padding:8px 0;cursor:pointer;position:relative}
+    .menu a::after,.drop-btn::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1.5px;background:#cdbb8acc;transform:scaleX(0);transform-origin:left;transition:.18s}
+    .menu a:hover::after,.drop-btn:hover::after{transform:scaleX(1)}
+    .drop{position:relative}
+    .drop-menu{position:absolute;top:38px;right:0;min-width:220px;background:#fffdfb;box-shadow:0 16px 40px #0000001a;border:1px solid var(--line);border-radius:14px;padding:8px;display:none}
+    .drop.open .drop-menu{display:block}
+    .drop-menu a{display:block;padding:10px;border-radius:10px}
+    .drop-menu a:hover{background:#cdbb8a1f}
+    .hero{padding:14px 0}.carousel{border:1px solid var(--line);border-radius:22px;overflow:hidden;position:relative;background:#fff}
+    .slides{position:relative;aspect-ratio:16/7}.slide{position:absolute;inset:0;opacity:0;transition:.45s}.slide.active{opacity:1}
+    .slide img{width:100%;height:100%;object-fit:cover;display:block}
+    .arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:14px;border:1px solid #ffffff66;background:#ffffffa8;cursor:pointer}
+    .arrow.prev{left:12px}.arrow.next{right:12px}
+    section{padding:52px 0}.k{font-size:12px;letter-spacing:.14em;color:#777;text-transform:uppercase}.h{font-size:30px;margin:6px 0}.lead{color:var(--muted);line-height:1.7}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+    .card{border:1px solid var(--line);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 28px #0000000f;transition:.2s}
+    .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px #00000017}
+    .card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+    .card-b{padding:14px}.tag{display:inline-block;border:1px solid var(--line);padding:4px 9px;border-radius:999px;font-size:12px;color:#444;margin:0 6px 8px 0}
+    .title{margin:6px 0 8px;font-weight:700}.desc{font-size:13px;color:#666;line-height:1.6;margin:0 0 8px}
+    .chipbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .chip{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:999px;cursor:pointer}
+    .chip.active{border-color:#cdbb8a;background:#fffdf7;box-shadow:0 0 0 3px #cdbb8a24}
+    .btn{display:inline-block;margin-top:8px;border:1px solid #cdbb8a77;background:#fff;padding:9px 12px;border-radius:12px;text-decoration:none;color:#222}
+    .footer{padding:44px 0;border-top:1px solid var(--line);color:#666}
+    @media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:720px){.menu{display:none}.slides{aspect-ratio:4/5}.grid{grid-template-columns:1fr}.h{font-size:26px}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container">
+      <img class="logo" src="./images/logo-official.png" alt="?????">
+      <nav class="menu">
+        <a href="#featured">????</a>
+        <div class="drop" id="drop">
+          <button class="drop-btn" id="dropBtn">????</button>
+          <div class="drop-menu">
+            <a href="#scenario">???????</a><a href="#scenario">?????????</a><a href="#scenario">???????</a>
+            <a href="#scenario">???????</a><a href="#scenario">???????</a><a href="#scenario">???????</a>
+          </div>
+        </div>
+        <a href="#free">????</a>
+        <a href="/free/live">????</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="carousel" id="carousel">
+          <div class="slides" id="slides"></div>
+          <button class="arrow prev" id="prev">‹</button>
+          <button class="arrow next" id="next">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="featured"><div class="container"><div class="k">Featured Courses</div><h2 class="h">?????</h2><p class="lead">?????????????</p><div class="grid" id="featuredGrid"></div></div></section>
+    <section id="classic"><div class="container"><div class="k">Classic Courses</div><h2 class="h">????</h2><p class="lead">??????????????</p><div class="grid" id="classicGrid"></div></div></section>
+    <section id="scenario"><div class="container"><div class="k">Learning Scenarios</div><h2 class="h">???????</h2><div class="chipbar" id="chips"></div><div class="grid" id="scenarioGrid"></div></div></section>
+    <section id="free"><div class="container"><div class="k">Free Resources</div><h2 class="h">????</h2><p class="lead">?????????????????</p></div></section>
+  </main>
+
+  <footer class="footer"><div class="container">????????????????????</div></footer>
+
+  <script>
+    const banners=[
+      {img:'./images/banner-featured-real.png',url:'/courses/finance-english'},
+      {img:'./images/banner-classic-real.png',url:'/courses/think-about-money'},
+      {img:'./images/banner-free-real.png',url:'/free/live'}
+    ];
+    const courses=[
+      {id:'finance-english',title:'?????????????',scenario:'analysis',scenarioLabel:'?????????',status:'???',desc:'??????????????????????',img:'./images/course-finance.svg',url:'/courses/finance-english',section:'featured'},
+      {id:'word-thinking',title:'Word Thinking?????',scenario:'language',scenarioLabel:'???????',status:'????',desc:'???????????????????',img:'./images/course-word-thinking.svg',url:'/courses/word-thinking',section:'featured'},
+      {id:'tech-speaking',title:'?????????',scenario:'workplace',scenarioLabel:'???????',status:'???',desc:'?????????????????',img:'./images/course-pm-real.png',url:'/courses/tech-speaking',section:'featured'},
+      {id:'think-about-money',title:'Think about Money in English',scenario:'analysis',scenarioLabel:'?????????',status:'???',desc:'??????????????????',img:'./images/course-money.svg',url:'/courses/think-about-money',section:'classic'},
+      {id:'shih-english-50',title:'??????? 50 ?',scenario:'language',scenarioLabel:'???????',status:'???',desc:'????????????????',img:'./images/course-shih-50-real.png',url:'/courses/shih-english-50',section:'classic'},
+      {id:'soso-english-2',title:'SO-SO English 2??????????',scenario:'speaking',scenarioLabel:'???????',status:'???',desc:'?????????????????',img:'./images/course-soso2-real.png',url:'/courses/soso-english-2',section:'classic'}
+    ];
+    const scenarios=[
+      {id:'workplace',label:'???????'},{id:'analysis',label:'?????????'},{id:'natural',label:'???????'},
+      {id:'speaking',label:'???????'},{id:'listening',label:'???????'},{id:'language',label:'???????'}
+    ];
+    const $=s=>document.querySelector(s),el=(t,h='')=>{const x=document.createElement(t);x.innerHTML=h;return x};
+    const card=c=>`<article class="card"><img src="${c.img}" alt="${c.title}"><div class="card-b"><span class="tag">${c.scenarioLabel}</span><span class="tag">${c.status}</span><div class="title">${c.title}</div><p class="desc">${c.desc}</p><a class="btn" href="${c.url}">????</a></div></article>`;
+
+    $('#featuredGrid').innerHTML=courses.filter(x=>x.section==='featured').map(card).join('');
+    $('#classicGrid').innerHTML=courses.filter(x=>x.section==='classic').slice(0,3).map(card).join('');
+
+    let active='workplace';
+    function paintScenario(){
+      $('#chips').innerHTML=scenarios.map(s=>`<button class="chip ${s.id===active?'active':''}" data-id="${s.id}">${s.label}</button>`).join('');
+      $('#scenarioGrid').innerHTML=courses.filter(c=>c.scenario===active).slice(0,3).map(card).join('');
+      document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{active=b.dataset.id;paintScenario();});
+    }
+    paintScenario();
+
+    let i=0,paused=false,timer=null;
+    function paintSlides(){ $('#slides').innerHTML=banners.map((b,n)=>`<a class="slide ${n===i?'active':''}" href="${b.url}"><img src="${b.img}"></a>`).join('');}
+    function go(n){i=(n+banners.length)%banners.length;paintSlides();}
+    $('#prev').onclick=()=>go(i-1); $('#next').onclick=()=>go(i+1);
+    $('#carousel').addEventListener('mouseenter',()=>paused=true); $('#carousel').addEventListener('mouseleave',()=>paused=false);
+    timer=setInterval(()=>{if(!paused)go(i+1)},5200); paintSlides();
+
+    const drop=$('#drop'); $('#dropBtn').onclick=e=>{e.stopPropagation();drop.classList.toggle('open')}; document.addEventListener('click',()=>drop.classList.remove('open'));
+  </script>
+</body>
+</html>

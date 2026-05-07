@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf8f4"/>
+      <stop offset="1" stop-color="#f2eee6"/>
+    </linearGradient>
+    <radialGradient id="a" cx="34%" cy="26%" r="70%">
+      <stop offset="0" stop-color="#cdbb8a" stop-opacity="0.18"/>
+      <stop offset="0.6" stop-color="#cdbb8a" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#cdbb8a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#a)"/>
+  <g fill="#141414" fill-opacity="0.055">
+    <rect x="110" y="120" width="540" height="18" rx="9"/>
+    <rect x="110" y="160" width="700" height="18" rx="9"/>
+    <rect x="110" y="200" width="610" height="18" rx="9"/>
+  </g>
+  <g font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" fill="#141414">
+    <text x="110" y="360" font-size="18" letter-spacing="0.16em" fill-opacity="0.45">WORKPLACE</text>
+    <text x="110" y="420" font-size="44" font-weight="600" letter-spacing="-1.1" fill-opacity="0.86">Ñ€º„ñžªq²</text>
+    <text x="110" y="470" font-size="22" fill-opacity="0.56">Clarity for product & collaboration</text>
+  </g>
+  <g fill="#141414" fill-opacity="0.04">
+    <rect x="900" y="250" width="220" height="220" rx="34"/>
+    <rect x="940" y="290" width="140" height="16" rx="8" fill-opacity="0.06"/>
+    <rect x="940" y="322" width="110" height="16" rx="8" fill-opacity="0.06"/>
+  </g>
+</svg>
